@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#06121c;color:#f4f1ea;font-family:Inter,system-ui,sans-serif}
-.track{height:1400vh}
+.track{height:800vh}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 62%,rgba(0,0,0,.5));pointer-events:none}
@@ -63,10 +63,9 @@ nav .book{background:rgba(0,0,0,.35)}
 const pad = n => String(n).padStart(4, '0');
 // Each caption shows while the film is inside [from, to] (0..1 of the whole film).
 const CAPTIONS = [
-  { from: .17, to: .27, kicker: 'Main deck aft', title: 'Beach club', text: 'A glass-sided hot tub at the water line, jets on, the bay at eye level.' },
-  { from: .42, to: .52, kicker: 'Main deck',     title: 'Main salon', text: 'Curved sofas under a round ceiling, glass on both sides, the bar at the far end.' },
-  { from: .72, to: .81, kicker: 'Upper deck',    title: 'Dining for twelve', text: 'One long teak table in the shade, the coast sliding past.' },
-  { from: .84, to: .94, kicker: 'Top deck',      title: 'Sun deck', text: 'Sail shades, deep sofas and lunch in the open air.' },
+  { from: .27, to: .40, kicker: 'Main deck aft', title: 'Beach club', text: 'A glass-sided hot tub at the water line, jets on, the bay at eye level.' },
+  { from: .62, to: .74, kicker: 'Main deck aft', title: 'Dining on deck', text: 'A table for twelve in the shade, the salon doors wide open behind it.' },
+  { from: .86, to: .97, kicker: 'Main deck',     title: 'Main salon', text: 'Curved sofas under a round ceiling, glass on both sides, the bar at the far end.' },
 ];
 const cardsEl = document.getElementById('cards');
 const cards = CAPTIONS.map(c => {
