@@ -31,10 +31,35 @@ nav .book{background:rgba(0,0,0,.35)}
 .card h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;margin:4px 0 6px}
 .card p{font-size:13px;line-height:1.6;color:rgba(244,241,234,.8)}
 
-.cta{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;text-align:center;background:rgba(6,18,28,.45);opacity:0;pointer-events:none}
-.cta h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,6vw,88px);letter-spacing:.04em}
-.cta p{font-size:14px;color:rgba(244,241,234,.8);max-width:420px;line-height:1.6}
-.cta a{margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:16px 28px;border-radius:99px;background:#f4f1ea;color:#06121c;text-decoration:none}
+.card{background:rgba(6,18,28,.78)}
+.after{position:relative;z-index:2;background:#06121c}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.stats div{flex:1 1 160px;padding:34px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:46px;line-height:1}
+.stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,234,.55)}
+.intro{max-width:760px;margin:0 auto;padding:110px 24px 60px;text-align:center}
+.intro small,.feat small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.55)}
+.intro h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,5vw,68px);margin:10px 0 14px}
+.intro p{font-size:15px;line-height:1.7;color:rgba(244,241,234,.75)}
+.feat{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;max-width:1240px;margin:0 auto;padding:60px 5vw}
+.feat.flip{grid-template-columns:1fr 1.35fr}
+.feat.flip figure{order:2}
+.feat figure{margin:0;overflow:hidden;border-radius:6px;aspect-ratio:16/10}
+.feat img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.feat h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(32px,3.4vw,48px);margin:8px 0 12px}
+.feat p{font-size:15px;line-height:1.75;color:rgba(244,241,234,.75)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.in img{transform:scale(1)}
+.wide{max-width:1400px;margin:40px auto;padding:0 5vw}
+.wide figure{margin:0;border-radius:6px;overflow:hidden;aspect-ratio:21/9}
+.wide img{width:100%;height:100%;object-fit:cover;display:block}
+.final{text-align:center;padding:140px 24px 120px;display:grid;justify-items:center;gap:18px}
+.final h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,6vw,88px);letter-spacing:.04em}
+.final p{font-size:14px;color:rgba(244,241,234,.75);max-width:440px;line-height:1.7}
+.final a{margin-top:10px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:17px 30px;border-radius:99px;background:#f4f1ea;color:#06121c;text-decoration:none}
+@media (max-width:820px){.feat,.feat.flip{grid-template-columns:1fr;gap:22px;padding:40px 6vw}.feat.flip figure{order:0}}
 .loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#06121c;transition:opacity .6s}
 .loader span{font-size:12px;letter-spacing:.3em;color:rgba(244,241,234,.6)}
 .hint{position:absolute;bottom:3vh;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.6)}
@@ -59,9 +84,20 @@ nav .book{background:rgba(0,0,0,.35)}
     <div class="facts" id="facts"><b>Builder</b>Benetti Oasis 40M, 2024<br><b>Length</b>40.8 m<br><b>Guests</b>12 in 5 cabins<br><b>Crew</b>9</div>
     <div class="hint" id="hint">Scroll to come aboard</div>
     <div id="cards"></div>
-    <div class="cta" id="cta"><h2>Step aboard COSMICO</h2><p>12 guests · 5 cabins · crew of 9. Private charters by arrangement.</p><a href="#" onclick="return false">Book a private viewing</a></div>
   </div>
 </div>
+<section class="after">
+  <div class="intro reveal"><small>COSMICO</small><h2>The yacht in detail</h2><p>Room for twelve guests in five cabins, looked after by a crew of nine.</p></div>
+  <div class="stats reveal"><div><b>40.8 m</b><span>Length</span></div><div><b>12</b><span>Guests</span></div><div><b>5</b><span>Cabins</span></div><div><b>9</b><span>Crew</span></div><div><b>2024</b><span>Benetti</span></div></div>
+  <div class="feat reveal"><figure><img src="img/aerial.jpg" alt="A silver silhouette" loading="lazy"></figure><div><small>Benetti Oasis 40M · 2024</small><h3>A silver silhouette</h3><p>40.8 metres, launched in 2024, with a metallic silver hull and dark glass bands.</p></div></div>
+  <div class="feat reveal flip"><figure><img src="img/hottub.jpg" alt="The hot tub" loading="lazy"></figure><div><small>The Oasis deck</small><h3>The hot tub</h3><p>A glass-sided hot tub at the stern, set level with the sea, with teak terraces on either side.</p></div></div>
+  <div class="feat reveal"><figure><img src="img/salon.jpg" alt="The main salon" loading="lazy"></figure><div><small>Main deck</small><h3>The main salon</h3><p>Curved sofas under a round ceiling, glass on both sides and a bar at the far end. Open the aft doors and the salon becomes part of the deck.</p></div></div>
+  <div class="wide reveal"><figure><img src="img/profile.jpg" alt="COSMICO silver hull" loading="lazy"></figure></div>
+  <div class="feat reveal flip"><figure><img src="img/updine.jpg" alt="Dining above the water" loading="lazy"></figure><div><small>Upper deck</small><h3>Dining above the water</h3><p>A long teak table under the overhang, with nothing between you and the horizon.</p></div></div>
+  <div class="feat reveal"><figure><img src="img/cab2.jpg" alt="Five cabins, twelve guests" loading="lazy"></figure><div><small>Guest cabins</small><h3>Five cabins, twelve guests</h3><p>A Master suite and two VIP cabins, plus double and twin guest cabins. Wide hull windows bring the sea into every room.</p></div></div>
+  <div class="feat reveal flip"><figure><img src="img/cab1.jpg" alt="Bathrooms in stone and glass" loading="lazy"></figure><div><small>En-suite</small><h3>Bathrooms in stone and glass</h3><p>Walk-in glass showers, pale stone and warm oak in every bathroom.</p></div></div>
+  <div class="final reveal"><h2>Step aboard COSMICO</h2><p>12 guests · 5 cabins · crew of 9. Private charters by arrangement.</p><a href="#" onclick="return false">Book a private viewing</a></div>
+</section>
 <div class="debug" id="debug"></div>
 
 <script>
@@ -85,7 +121,6 @@ const cards = CAPTIONS.map(c => {
 
 const canvas = document.getElementById('film'), ctx = canvas.getContext('2d');
 const heroType = document.getElementById('heroType'), facts = document.getElementById('facts'), hint = document.getElementById('hint');
-const cta = document.getElementById('cta');
 const dbg = document.getElementById('debug'), bar = document.getElementById('bar');
 let film = null, drawn = -1, target = 0, current = 0;
 
@@ -153,13 +188,13 @@ function tick(){
       cards[k].style.opacity = a;
       cards[k].style.transform = `translateY(${(1 - a) * 16}px)`;
     });
-    const ca = Math.max(0, Math.min(1, (current - 0.955) / 0.025));
-    cta.style.opacity = ca; cta.style.pointerEvents = ca > .5 ? 'auto' : 'none';
     bar.style.width = (current * 100) + '%';
     dbg.textContent = `${idx + 1}/${film.n}`;
   }
   requestAnimationFrame(tick);
 }
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 requestAnimationFrame(tick);
 </script>
 </body>
