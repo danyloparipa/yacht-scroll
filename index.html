@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COSMICO — scroll test</title>
+<title>COSMICO — Benetti Oasis 40M</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#06121c;color:#f4f1ea;font-family:Inter,system-ui,sans-serif}
-.track{height:1000vh}
+.track{height:1200vh}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 62%,rgba(0,0,0,.5));pointer-events:none}
@@ -31,6 +31,10 @@ nav .book{background:rgba(0,0,0,.35)}
 .card h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;margin:4px 0 6px}
 .card p{font-size:13px;line-height:1.6;color:rgba(244,241,234,.8)}
 
+.cta{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;text-align:center;background:rgba(6,18,28,.45);opacity:0;pointer-events:none}
+.cta h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,6vw,88px);letter-spacing:.04em}
+.cta p{font-size:14px;color:rgba(244,241,234,.8);max-width:420px;line-height:1.6}
+.cta a{margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:16px 28px;border-radius:99px;background:#f4f1ea;color:#06121c;text-decoration:none}
 .loader{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#06121c;transition:opacity .6s}
 .loader span{font-size:12px;letter-spacing:.3em;color:rgba(244,241,234,.6)}
 .hint{position:absolute;bottom:3vh;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.6)}
@@ -55,6 +59,7 @@ nav .book{background:rgba(0,0,0,.35)}
     <div class="facts" id="facts"><b>Builder</b>Benetti Oasis 40M, 2024<br><b>Length</b>40.8 m<br><b>Guests</b>12 in 5 cabins<br><b>Crew</b>9</div>
     <div class="hint" id="hint">Scroll to come aboard</div>
     <div id="cards"></div>
+    <div class="cta" id="cta"><h2>Step aboard COSMICO</h2><p>12 guests · 5 cabins · crew of 9. Private charters by arrangement.</p><a href="#" onclick="return false">Book a private viewing</a></div>
   </div>
 </div>
 <div class="debug" id="debug"></div>
@@ -63,10 +68,13 @@ nav .book{background:rgba(0,0,0,.35)}
 const pad = n => String(n).padStart(4, '0');
 // Each caption shows while the film is inside [from, to] (0..1 of the whole film).
 const CAPTIONS = [
-  { from: .18, to: .29, kicker: 'Main deck aft', title: 'Beach club', text: 'A glass-sided hot tub at the water line, jets on, the bay at eye level.' },
-  { from: .41, to: .49, kicker: 'Main deck aft', title: 'Dining on deck', text: 'A table for twelve in the shade, the salon doors wide open behind it.' },
-  { from: .57, to: .65, kicker: 'Main deck',     title: 'Main salon', text: 'Curved sofas under a round ceiling, glass on both sides, the bar at the far end.' },
-  { from: .91, to: .99, kicker: 'Upper deck',    title: 'Dining above the sea', text: 'One long teak table under a sail shade, the sun deck stairs just behind.' },
+  { from: 0.05, to: 0.11, kicker: 'Benetti Oasis 40M · 2024', title: '40.8 metres', text: 'A metallic silver hull with dark glass bands. Built by Benetti and launched in 2024.' },
+  { from: 0.12, to: 0.17, kicker: 'Guests', title: '12 guests, 5 cabins', text: 'A Master suite and two VIP cabins, plus double and twin guest cabins.' },
+  { from: 0.27, to: 0.48, kicker: 'The Oasis deck', title: 'The hot tub', text: 'A glass-sided hot tub at the stern, set level with the sea. Teak all around, and nothing between you and the horizon.' },
+  { from: 0.65, to: 0.74, kicker: 'Main deck', title: 'The salon', text: 'Curved sofas under a round ceiling, with glass on both sides. Open the aft doors and it becomes part of the deck.' },
+  { from: 0.18, to: 0.225, kicker: 'On board', title: 'Crew of 9', text: 'Nine crew look after twelve guests, from the deck to the galley.' },
+  { from: 0.83, to: 0.875, kicker: 'Lower deck', title: 'Guest quarters', text: 'A quiet oak-lined hallway leads down to the guest cabins.' },
+  { from: 0.91, to: 0.95, kicker: 'Guest cabin', title: 'Rest, rebuilt', text: 'A full-size bed, a wide hull window and an en-suite bathroom.' },
 ];
 const cardsEl = document.getElementById('cards');
 const cards = CAPTIONS.map(c => {
@@ -77,6 +85,7 @@ const cards = CAPTIONS.map(c => {
 
 const canvas = document.getElementById('film'), ctx = canvas.getContext('2d');
 const heroType = document.getElementById('heroType'), facts = document.getElementById('facts'), hint = document.getElementById('hint');
+const cta = document.getElementById('cta');
 const dbg = document.getElementById('debug'), bar = document.getElementById('bar');
 let film = null, drawn = -1, target = 0, current = 0;
 
@@ -144,6 +153,8 @@ function tick(){
       cards[k].style.opacity = a;
       cards[k].style.transform = `translateY(${(1 - a) * 16}px)`;
     });
+    const ca = Math.max(0, Math.min(1, (current - 0.955) / 0.025));
+    cta.style.opacity = ca; cta.style.pointerEvents = ca > .5 ? 'auto' : 'none';
     bar.style.width = (current * 100) + '%';
     dbg.textContent = `${idx + 1}/${film.n}`;
   }
