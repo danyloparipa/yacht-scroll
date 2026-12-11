@@ -101,13 +101,13 @@ nav .book{background:rgba(0,0,0,.35)}
 <section class="after">
   <div class="intro reveal"><small>COSMICO</small><h2>The yacht in detail</h2><p>Room for twelve guests in five cabins, looked after by a crew of nine.</p></div>
   <div class="stats reveal"><div><b>40.8 m</b><span>Length</span></div><div><b>12</b><span>Guests</span></div><div><b>5</b><span>Cabins</span></div><div><b>9</b><span>Crew</span></div><div><b>2024</b><span>Benetti</span></div></div>
-  <div class="feat reveal"><figure><img src="img/aerial.jpg" alt="A silver silhouette" loading="lazy"></figure><div><small>Benetti Oasis 40M · 2024</small><h3>A silver silhouette</h3><p>40.8 metres, launched in 2024, with a metallic silver hull and dark glass bands.</p></div></div>
-  <div class="feat reveal flip"><figure><img src="img/hottub.jpg" alt="The hot tub" loading="lazy"></figure><div><small>The Oasis deck</small><h3>The hot tub</h3><p>A glass-sided hot tub at the stern, set level with the sea, with teak terraces on either side.</p></div></div>
-  <div class="feat reveal"><figure><img src="img/salon.jpg" alt="The main salon" loading="lazy"></figure><div><small>Main deck</small><h3>The main salon</h3><p>Curved sofas under a round ceiling, glass on both sides and a bar at the far end. Open the aft doors and the salon becomes part of the deck.</p></div></div>
-  <div class="wide reveal"><figure><img src="img/profile.jpg" alt="COSMICO silver hull" loading="lazy"></figure></div>
-  <div class="feat reveal flip"><figure><img src="img/updine.jpg" alt="Dining above the water" loading="lazy"></figure><div><small>Upper deck</small><h3>Dining above the water</h3><p>A long teak table under the overhang, with nothing between you and the horizon.</p></div></div>
-  <div class="feat reveal"><figure><img src="img/cab2.jpg" alt="Five cabins, twelve guests" loading="lazy"></figure><div><small>Guest cabins</small><h3>Five cabins, twelve guests</h3><p>A Master suite and two VIP cabins, plus double and twin guest cabins. Wide hull windows bring the sea into every room.</p></div></div>
-  <div class="feat reveal flip"><figure><img src="img/cab1.jpg" alt="Bathrooms in stone and glass" loading="lazy"></figure><div><small>En-suite</small><h3>Bathrooms in stone and glass</h3><p>Walk-in glass showers, pale stone and warm oak in every bathroom.</p></div></div>
+  <div class="feat reveal"><figure><img src="img/aerial.jpg" alt="A white silhouette" loading="lazy"></figure><div><small>Benetti Oasis 40M · 2024</small><h3>A white silhouette</h3><p>40.8 metres, launched in 2024 by Benetti. A clean white hull with blue accents.</p></div></div>
+  <div class="feat reveal flip"><figure><img src="img/hottub.jpg" alt="The hot tub" loading="lazy"></figure><div><small>The Oasis deck</small><h3>The hot tub</h3><p>A deck-level hot tub at the stern, teak all around, set level with the sea.</p></div></div>
+  <div class="feat reveal"><figure><img src="img/salon.jpg" alt="The main salon" loading="lazy"></figure><div><small>Main deck</small><h3>The main salon</h3><p>Curved sofas under a round ceiling, glass on both sides. Open the aft doors and the salon becomes part of the deck.</p></div></div>
+  <div class="wide reveal"><figure><img src="img/profile.jpg" alt="COSMICO white hull" loading="lazy"></figure></div>
+  <div class="feat reveal flip"><figure><img src="img/updine.jpg" alt="The sun deck" loading="lazy"></figure><div><small>Upper deck</small><h3>The sun deck</h3><p>Forward sun pads under open sky, with nothing between you and the horizon.</p></div></div>
+  <div class="feat reveal"><figure><img src="img/cab1.jpg" alt="The master suite" loading="lazy"></figure><div><small>Main deck</small><h3>The master suite</h3><p>A full-size bed with blue accents and wide hull windows that bring the sea into the room.</p></div></div>
+  <div class="feat reveal flip"><figure><img src="img/cab2.jpg" alt="VIP cabins" loading="lazy"></figure><div><small>Guest cabins</small><h3>Five cabins, twelve guests</h3><p>A master suite and VIP cabins, plus further guest cabins. Wide hull windows in every room.</p></div></div>
   <div class="final reveal"><h2>Step aboard COSMICO</h2><p>12 guests · 5 cabins · crew of 9. Private charters by arrangement.</p><a href="#" onclick="return false">Book a private viewing</a></div>
 </section>
 <div class="debug" id="debug"></div>
@@ -116,13 +116,11 @@ nav .book{background:rgba(0,0,0,.35)}
 const pad = n => String(n).padStart(4, '0');
 // Each caption shows while the film is inside [from, to] (0..1 of the whole film).
 const CAPTIONS = [
-  { from: 0.05, to: 0.11, kicker: 'Benetti Oasis 40M · 2024', title: '40.8 metres', text: 'A metallic silver hull with dark glass bands. Built by Benetti and launched in 2024.' },
-  { from: 0.12, to: 0.17, kicker: 'Guests', title: '12 guests, 5 cabins', text: 'A Master suite and two VIP cabins, plus double and twin guest cabins.' },
-  { from: 0.27, to: 0.48, kicker: 'The Oasis deck', title: 'The hot tub', text: 'A glass-sided hot tub at the stern, set level with the sea. Teak all around, and nothing between you and the horizon.' },
-  { from: 0.65, to: 0.74, kicker: 'Main deck', title: 'The salon', text: 'Curved sofas under a round ceiling, with glass on both sides. Open the aft doors and it becomes part of the deck.' },
-  { from: 0.18, to: 0.225, kicker: 'On board', title: 'Crew of 9', text: 'Nine crew look after twelve guests, from the deck to the galley.' },
-  { from: 0.83, to: 0.875, kicker: 'Lower deck', title: 'Guest quarters', text: 'A quiet oak-lined hallway leads down to the guest cabins.' },
-  { from: 0.91, to: 0.95, kicker: 'Guest cabin', title: 'Rest, rebuilt', text: 'A full-size bed, a wide hull window and an en-suite bathroom.' },
+  { from: 0.04, to: 0.12, kicker: 'Benetti Oasis 40M · 2024', title: '40.8 metres', text: 'A clean white hull, launched in 2024 by Benetti.' },
+  { from: 0.15, to: 0.23, kicker: 'On board', title: '12 guests · 5 cabins', text: 'Looked after by a crew of nine.' },
+  { from: 0.30, to: 0.46, kicker: 'The Oasis deck', title: 'The hot tub', text: 'A deck-level hot tub at the stern. Teak all around, the sea at eye level.' },
+  { from: 0.55, to: 0.70, kicker: 'Main deck', title: 'The salon', text: 'Curved sofas under a round ceiling, glass on both sides, open to the deck.' },
+  { from: 0.82, to: 0.96, kicker: 'Lower deck', title: 'The master suite', text: 'A full-size bed, wide hull windows, the water just outside.' },
 ];
 const cardsEl = document.getElementById('cards');
 const cards = CAPTIONS.map(c => {
