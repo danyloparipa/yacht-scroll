@@ -16,18 +16,12 @@ const BEATS = [
   { seg: 2, from: 0.72, to: 1.01, at: 'end', kicker: 'Step aboard', title: ['Your days at sea', 'are waiting.'], cta: true },
 ]
 const CHAPTERS = ['From above', 'Underway', 'The jacuzzi deck']
-// one flight at midday: the clock runs gently with the film (12:00 -> 12:20)
-const CLOCK = [[0, 720], [1, 740]]
 // phones crop the 16:9 film to portrait: where the yacht sits (0..1 across) at each keyframe
 const FOCUS = [0.5, 0.5, 0.5, 0.5]
 
 function beatRange(b, segments) {
   const [a, z] = segments?.[b.seg] || [b.seg / 3, (b.seg + 1) / 3]
   return [a + (z - a) * b.from, a + (z - a) * b.to]
-}
-const lerpTable = (t, tab) => {
-  for (let k = 1; k < tab.length; k++) if (t <= tab[k][0]) { const [a, va] = tab[k - 1], [z, vz] = tab[k]; return va + (vz - va) * ((t - a) / (z - a || 1)) }
-  return tab[tab.length - 1][1]
 }
 
 // Two tiers per frame: a tiny preview (the whole film is scrubbable within a second or two) and the full
@@ -116,7 +110,6 @@ export default function Hero() {
   const section = useRef(null)
   const canvas = useRef(null)
   const beatEls = useRef([])
-  const hud = useRef(null)
   const cue = useRef(null)
   const [meta, setMeta] = useState({ count: 0 })
   const dir = typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches ? 'm' : 'd'
@@ -139,11 +132,7 @@ export default function Hero() {
       const b = rest[lo], a = rest[Math.max(0, lo - 1)]
       return Math.abs(a - t) <= Math.abs(b - t) ? a : b
     }
-    const H = hud.current
-    const clockEl = H.querySelector('.clock b'), chapEl = H.querySelector('.chap'), sunEl = H.querySelector('.sun'), arc = H.querySelector('.arc-on')
-    const arcLen = arc.getTotalLength()
-    arc.style.strokeDasharray = arcLen
-    let raf, cur = 0, lastP = -1, still = 0, chap = -1, lastMin = -1, lastQ = -1, lastI = 0, dirn = 1, lastT = performance.now()
+    let raf, cur = 0, lastP = -1, still = 0, lastQ = -1, lastI = 0, dirn = 1, lastT = performance.now()
     let shownA = null, shownB = null, shownT = -1, dirty = true
     const win = bitmapWindow(full, prev, (j) => { if (Math.abs(j - cur) < 2) dirty = true })
     const beatO = BEATS.map(() => -1)
@@ -221,15 +210,6 @@ export default function Hero() {
         b.style.setProperty('--dir', q < at + 0.022 ? 1 : -1)
       })
 
-      // HUD: chapter, clock and the sun travelling its arc (it sets, then the moon is up)
-      const s = Math.max(0, segs.findIndex(([a, z]) => q >= a - 1e-6 && q <= z + 1e-6))
-      if (s !== chap) { chap = s; chapEl.textContent = `${String(s + 1).padStart(2, '0')} — ${CHAPTERS[s]}`; chapEl.classList.remove('in'); void chapEl.offsetWidth; chapEl.classList.add('in') }
-      const min = Math.round(lerpTable(q, CLOCK))
-      if (min !== lastMin) { lastMin = min; clockEl.textContent = `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}` }
-      const pt = arc.getPointAtLength(arcLen * q)
-      sunEl.setAttribute('cx', pt.x); sunEl.setAttribute('cy', pt.y)
-      arc.style.strokeDashoffset = arcLen * (1 - q)
-      H.classList.toggle('night', false)
       if (cue.current) cue.current.style.opacity = Math.max(0, 1 - p * 40)
       raf = requestAnimationFrame(tick)
     }
@@ -271,16 +251,6 @@ export default function Hero() {
             )}
           </div>
         ))}
-        <div ref={hud} className="hud" aria-hidden="true">
-          <span className="chap" />
-          <svg viewBox="0 0 120 64" className="arc">
-            <line x1="2" y1="60" x2="118" y2="60" />
-            <path className="arc-off" d="M8 60 A52 52 0 0 1 112 60" />
-            <path className="arc-on" d="M8 60 A52 52 0 0 1 112 60" />
-            <circle className="sun" r="4.2" cx="8" cy="60" />
-          </svg>
-          <span className="clock"><b>12:00</b></span>
-        </div>
         <div ref={cue} className="cue"><span>Scroll to set sail</span><i /></div>
       </div>
     </section>
