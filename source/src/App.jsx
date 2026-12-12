@@ -19,8 +19,8 @@ const TOYS = [
   ['toy-axopar-800.webp', 'Axopar 37 XC', 'Cross Cabin chase boat'],
   ['toy-pirelli-702.webp', 'Pirelli', 'Jet tender'],
   ['toy-spark-800.webp', 'Spark', 'Personal watercraft'],
-  ['toy-efoil-800.webp', 'eFoils', 'Silent flight above the water'],
-  ['toy-seabob-300.webp', 'SEABOBs', 'Underwater exploration'],
+  ['toy-efoil.webp', 'eFoils', 'Silent flight above the water'],
+  ['toy-seabob.webp', 'SEABOBs', 'Underwater exploration'],
   ['toy-wakeboard-639.webp', 'Wakeboards & waterskis', 'High-energy days behind the tender'],
 ]
 const CREW = [
