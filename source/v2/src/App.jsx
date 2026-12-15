@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Hero from './Hero.jsx'
 import EdgeMarquee from './EdgeMarquee.jsx'
 import { ParallaxHeader, useParallax } from './Parallax.jsx'
+import ZoomParallax from './ZoomParallax.jsx'
 import { MARQUEE_ROWS, GALLERY, thumb } from './gallery-data.js'
 
 const img = p => `${import.meta.env.BASE_URL}img/${p}`
@@ -218,13 +219,7 @@ export default function App() {
         <p className="fine rv">Representative product imagery. Final onboard inventory, models and availability are confirmed with each charter enquiry.</p>
       </section>
 
-      <section className="element">
-        <div className="head rv"><span className="kicker">A closer look</span><h2>In her element.</h2><p>Architecture that opens to light, horizon and the rhythm of the water.</p></div>
-        <div className="egrid">
-          <figure className="rv" data-px><img src={img('yacht-profile.webp')} alt="CO underway, seen from her side" loading="lazy" decoding="async" /><figcaption>Oasis 40M · Benetti</figcaption></figure>
-          <figure className="rv" data-px style={{ '--d': '100ms' }}><img src={img('yacht-jacuzzi.webp')} alt="The jacuzzi on CO's aft deck" loading="lazy" decoding="async" /><figcaption>The jacuzzi deck</figcaption></figure>
-        </div>
-      </section>
+      <ZoomParallax />
 
       <Walkthrough />
 

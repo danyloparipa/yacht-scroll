@@ -358,3 +358,39 @@ section.plx { position: relative; height: 100svh; min-height: 560px; padding: 0;
 @media (prefers-reduced-motion: reduce) {
   [data-px] > img { top: 0; height: 100% !important; translate: none }
 }
+
+/* ---------- zoom parallax ("In her element") ---------- */
+section.zp { position: relative; height: 300vh; padding: 0; background: var(--paper) }
+.zp-stick { position: sticky; top: 0; height: 100svh; overflow: hidden }
+.zp-layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none }
+section.zp { --z0: .25 }
+.zp-0 { transform: scale(var(--z0)) }
+.zp-0 .zp-box { width: 100vw; height: 100svh; border-radius: 0 }
+.zp-box { position: relative; width: 25vw; height: 25vh; overflow: hidden; border-radius: 4px; background: var(--paper-2) }
+.zp-box img { width: 100%; height: 100%; object-fit: cover }
+.zp-1 .zp-box { top: -30vh; left: 5vw; width: 35vw; height: 30vh }
+.zp-2 .zp-box { top: -10vh; left: -25vw; width: 20vw; height: 45vh }
+.zp-3 .zp-box { left: 27.5vw; width: 25vw; height: 25vh }
+.zp-4 .zp-box { top: 27.5vh; left: 5vw; width: 20vw; height: 25vh }
+.zp-5 .zp-box { top: 27.5vh; left: -22.5vw; width: 30vw; height: 25vh }
+.zp-6 .zp-box { top: 22.5vh; left: 25vw; width: 15vw; height: 15vh }
+.zp-0 { z-index: 1 }
+.zp-title { position: absolute; right: var(--pad); top: 104px; z-index: 3; text-align: right; pointer-events: none }
+.zp-title .kicker { justify-content: flex-end }
+.zp-title h2 em { color: var(--ink-2) }
+.zp-title h2 { margin-top: 14px; font-size: clamp(44px, 5vw, 84px) }
+.zp-cap { opacity: 0; position: absolute; left: var(--pad); bottom: 28px; z-index: 3; color: var(--foam); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(0, 0, 0, .5) }
+.zp-still { height: auto; --z0: 1 }
+.zp-still .zp-stick { position: relative }
+.zp-still .zp-cap { opacity: 1 }
+@media (max-width: 760px) {
+  .zp-5, .zp-6 { display: none }
+  .zp-box { width: 44vw; height: 22vh }
+  .zp-1 .zp-box { top: -28vh; left: 4vw; width: 50vw; height: 20vh }
+  .zp-2 .zp-box { top: -2vh; left: -34vw; width: 26vw; height: 26vh }
+  .zp-3 .zp-box { top: 2vh; left: 34vw; width: 26vw; height: 22vh }
+  .zp-4 .zp-box { top: 27vh; left: 0; width: 40vw; height: 18vh }
+  section.zp { --z0: .36 }
+  .zp-title { top: auto; bottom: 22px; left: var(--pad) }
+  .zp-title h2 { font-size: 44px }
+}
