@@ -34,17 +34,14 @@ const CREW = [
 const ALT = Object.fromEntries(GALLERY.flatMap(g => g.items))
 const ROWS = MARQUEE_ROWS.map(r => r.map(id => ({ src: thumb(id), alt: ALT[id] })))
 const GALLERY_URL = `${import.meta.env.BASE_URL}gallery.html`
-const COUNT = GALLERY.reduce((n, g) => n + g.items.length, 0)
 
 function Tour() {
   return (
     <section id="tour" className="tour">
       <EdgeMarquee rowImages={ROWS} background="#f4efe7" label="Photographs of CO, deck by deck" phoneCardWidth={250} phoneCardHeight={184}>
-        <span className="kicker">Deck by deck</span>
         <h2>Every deck,<br /><em>every room.</em></h2>
         <p>Sun deck, upper and main decks, the master suite, guest cabins and marble bathrooms. Drag a row to look around.</p>
         <a className="btn dark" href={GALLERY_URL}>View the full gallery<i>→</i></a>
-        <small>{COUNT} photographs</small>
       </EdgeMarquee>
     </section>
   )
@@ -140,6 +137,15 @@ export default function App() {
   const [menu, setMenu] = useState(false)
   useReveal()
   useParallax()
+  // Arriving from another page with a #section link (e.g. the gallery's Enquire button): the browser tries to
+  // jump before React has rendered the page, so jump again once it exists, and once more after images settle.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id) return
+    const go = () => { const el = document.getElementById(id); if (el) (window.__lenis ? window.__lenis.scrollTo(el, { immediate: true, force: true }) : el.scrollIntoView()) }
+    const r = requestAnimationFrame(go), t = setTimeout(go, 700)
+    return () => { cancelAnimationFrame(r); clearTimeout(t) }
+  }, [])
   // header: light over the film, solid once the page below scrolls under it
   useEffect(() => {
     const hero = document.querySelector('.hero')
