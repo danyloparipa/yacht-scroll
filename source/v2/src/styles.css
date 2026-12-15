@@ -337,3 +337,24 @@ section.gs { padding: clamp(64px, 10vh, 110px) 0 0; scroll-margin-top: 140px }
   .lb, .lb figure { animation: none }
   .tile img { transition: none; transform: none }
 }
+
+/* ---------- layered parallax header (after the film) ---------- */
+section.plx { position: relative; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; background: #6f9ccc; z-index: 1 }
+.plx-layers { position: absolute; inset: 0 }
+.plx-l { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; will-change: transform; pointer-events: none }
+.plx-title { display: grid; place-content: center; justify-items: center; padding-bottom: 14vh; text-align: center; color: var(--foam) }
+.plx-title .kicker { color: rgba(247, 244, 238, .9); text-shadow: 0 1px 14px rgba(5, 14, 24, .35) }
+.plx-title h2 { margin-top: 14px; font: 400 clamp(84px, 15vw, 260px)/.86 var(--serif); letter-spacing: -.03em; text-shadow: 0 2px 40px rgba(5, 14, 24, .25); opacity: calc(1 - var(--p, 0) * 1.1) }
+.plx-fade { position: absolute; inset: auto 0 0; height: 28%; background: linear-gradient(to bottom, rgba(244, 239, 231, 0), var(--paper)); pointer-events: none }
+
+/* photo frames drift against their frame as they pass (set by useParallax) */
+[data-px] { overflow: hidden }
+[data-px] > img { position: relative; top: -9%; height: 118% !important; translate: 0 var(--py, 0px) }
+@media (max-width: 760px) {
+  .plx-l { object-position: 42% 50% }
+  .plx-title { padding-bottom: 54vh }
+  .plx-title h2 { font-size: 92px }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-px] > img { top: 0; height: 100% !important; translate: none }
+}

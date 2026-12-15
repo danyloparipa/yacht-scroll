@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Hero from './Hero.jsx'
 import EdgeMarquee from './EdgeMarquee.jsx'
+import { ParallaxHeader, useParallax } from './Parallax.jsx'
 import { MARQUEE_ROWS, GALLERY, thumb } from './gallery-data.js'
 
 const img = p => `${import.meta.env.BASE_URL}img/${p}`
@@ -137,6 +138,7 @@ export default function App() {
   const bar = useRef(null)
   const [menu, setMenu] = useState(false)
   useReveal()
+  useParallax()
   // header: light over the film, solid once the page below scrolls under it
   useEffect(() => {
     const hero = document.querySelector('.hero')
@@ -166,6 +168,8 @@ export default function App() {
 
       <Hero />
 
+      <ParallaxHeader />
+
       <section className="intro-band" id="experience">
         <div className="ib rv">
           <span className="kicker">The experience</span>
@@ -175,7 +179,7 @@ export default function App() {
       </section>
 
       <section id="decks" className="decks">
-        <figure className="decks-ph rv">
+        <figure className="decks-ph rv" data-px>
           <img src={img('yacht-aerial.webp')} alt="CO from above: sundeck, upper deck lounge and the aft jacuzzi" loading="lazy" decoding="async" />
           <figcaption>Oasis 40M · from above</figcaption>
         </figure>
@@ -190,7 +194,7 @@ export default function App() {
         <div className="sgrid">
           {SUITES.map((s, k) => (
             <figure key={s.t} className={`sc sc-${k} rv`} style={{ '--d': `${k * 100}ms` }}>
-              <div className="ph"><img src={img(s.src)} alt={s.t} loading="lazy" decoding="async" /></div>
+              <div className="ph" data-px><img src={img(s.src)} alt={s.t} loading="lazy" decoding="async" /></div>
               <figcaption><h3>{s.t}</h3><p>{s.d}</p></figcaption>
             </figure>
           ))}
@@ -205,7 +209,7 @@ export default function App() {
         <div className="trow">
           {TOYS.map(([src, t, d], k) => (
             <article key={t} className="toy rv" style={{ '--d': `${k * 70}ms` }}>
-              <div className="ph"><img src={img(src)} alt={t} loading="lazy" decoding="async" /></div>
+              <div className="ph" data-px><img src={img(src)} alt={t} loading="lazy" decoding="async" /></div>
               <span className="n">{String(k + 1).padStart(2, '0')}</span>
               <h3>{t}</h3><p>{d}</p>
             </article>
@@ -217,8 +221,8 @@ export default function App() {
       <section className="element">
         <div className="head rv"><span className="kicker">A closer look</span><h2>In her element.</h2><p>Architecture that opens to light, horizon and the rhythm of the water.</p></div>
         <div className="egrid">
-          <figure className="rv"><img src={img('yacht-profile.webp')} alt="CO underway, seen from her side" loading="lazy" decoding="async" /><figcaption>Oasis 40M · Benetti</figcaption></figure>
-          <figure className="rv" style={{ '--d': '100ms' }}><img src={img('yacht-jacuzzi.webp')} alt="The jacuzzi on CO's aft deck" loading="lazy" decoding="async" /><figcaption>The jacuzzi deck</figcaption></figure>
+          <figure className="rv" data-px><img src={img('yacht-profile.webp')} alt="CO underway, seen from her side" loading="lazy" decoding="async" /><figcaption>Oasis 40M · Benetti</figcaption></figure>
+          <figure className="rv" data-px style={{ '--d': '100ms' }}><img src={img('yacht-jacuzzi.webp')} alt="The jacuzzi on CO's aft deck" loading="lazy" decoding="async" /><figcaption>The jacuzzi deck</figcaption></figure>
         </div>
       </section>
 
