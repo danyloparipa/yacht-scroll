@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Hero from './Hero.jsx'
+import EdgeMarquee from './EdgeMarquee.jsx'
+import { MARQUEE_ROWS, GALLERY, thumb } from './gallery-data.js'
 
 const img = p => `${import.meta.env.BASE_URL}img/${p}`
 
-const NAV = [['#experience', 'The Experience'], ['#decks', 'Decks'], ['#suites', 'Suites'], ['#toys', 'Toys'], ['#crew', 'Crew'], ['#enquire', 'Seasons']]
+const NAV = [['#experience', 'The Experience'], ['#decks', 'Decks'], ['#suites', 'Suites'], ['#tour', 'Gallery'], ['#toys', 'Toys'], ['#crew', 'Crew'], ['#enquire', 'Seasons']]
 
 const DECKS = [
   ['01', 'The jacuzzi deck', 'A jacuzzi set into the teak aft deck, lounges all around and the sea at eye level.'],
@@ -27,6 +29,25 @@ const CREW = [
   ['Captain', 'Callan Murphy'], ['Chief Officer', 'Frank'], ['Chief Stewardess', 'Marisca Thiart'], ['Chief Engineer', 'Guillaume'],
   ['Bosun', 'Anthony'], ['Deckhand', 'Ettiene Spies'], ['2nd Stew', 'Emma'], ['3rd Stew', 'Luna'],
 ]
+const ALT = Object.fromEntries(GALLERY.flatMap(g => g.items))
+const ROWS = MARQUEE_ROWS.map(r => r.map(id => ({ src: thumb(id), alt: ALT[id] })))
+const GALLERY_URL = `${import.meta.env.BASE_URL}gallery.html`
+const COUNT = GALLERY.reduce((n, g) => n + g.items.length, 0)
+
+function Tour() {
+  return (
+    <section id="tour" className="tour">
+      <EdgeMarquee rowImages={ROWS} background="#f4efe7" label="Photographs of CO, deck by deck" phoneCardWidth={250} phoneCardHeight={184}>
+        <span className="kicker">Deck by deck</span>
+        <h2>Every deck,<br /><em>every room.</em></h2>
+        <p>Sun deck, upper and main decks, the master suite, guest cabins and marble bathrooms. Drag a row to look around.</p>
+        <a className="btn dark" href={GALLERY_URL}>View the full gallery<i>→</i></a>
+        <small>{COUNT} photographs</small>
+      </EdgeMarquee>
+    </section>
+  )
+}
+
 const SEASONS = [['Summer', 'Mediterranean', 'May — October'], ['Winter', 'Caribbean', 'December — March']]
 
 function useReveal() {
@@ -176,6 +197,8 @@ export default function App() {
         </div>
         <p className="fine rv">Photography of the yacht herself.</p>
       </section>
+
+      <Tour />
 
       <section id="toys" className="toys">
         <div className="head rv"><span className="kicker">Your private playground</span><h2>More ways to<br />meet the water.</h2><p>From a capable chase boat to effortless underwater exploration, every day can move at a different pace.</p></div>
