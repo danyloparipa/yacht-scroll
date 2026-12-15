@@ -1,8 +1,78 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { GALLERY, full, thumb } from './gallery-data.js'
+import { DIMS } from './gallery-dims.js'
 
 const HOME = import.meta.env.BASE_URL
 const ALL = GALLERY.flatMap((g) => g.items.map(([id, alt]) => ({ id, alt, group: g.title })))
+
+// Number of masonry columns for the current width (3 on desktop, 2 on tablet and phone).
+function useCols() {
+  const get = () => (window.innerWidth >= 1000 ? 3 : 2)
+  const [cols, setCols] = useState(get)
+  useEffect(() => {
+    const on = () => setCols(get())
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [])
+  return cols
+}
+
+// Deal photos into columns, always onto the shortest one, so the columns end level.
+function toColumns(items, cols) {
+  const out = Array.from({ length: cols }, () => [])
+  const h = Array(cols).fill(0)
+  items.forEach((it) => {
+    const [w, hh] = DIMS[it.id] || [3, 2]
+    const c = h.indexOf(Math.min(...h))
+    out[c].push(it)
+    h[c] += hh / w
+  })
+  return out
+}
+
+// A photo box that keeps the photo's real shape while it loads, then fades the photo in once it has
+// loaded and scrolled into view.
+function Tile({ it, onOpen, eager }) {
+  const ref = useRef(null)
+  const [seen, setSeen] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { rootMargin: '0px 0px -6% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  const [w, h] = DIMS[it.id] || [3, 2]
+  return (
+    <button ref={ref} className={`tile ${seen && loaded ? 'on' : ''}`} style={{ aspectRatio: `${w} / ${h}` }} onClick={onOpen} aria-label={`Open photo: ${it.alt}`}>
+      <img src={thumb(it.id)} alt={it.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" ref={(im) => { if (im?.complete && im.naturalWidth) setLoaded(true) }} onLoad={() => setLoaded(true)} />
+    </button>
+  )
+}
+
+// Gentle parallax: the middle column drifts against the outer ones as you scroll. Off on phones and
+// for reduced motion.
+function useColumnParallax() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let raf = 0
+    const tick = () => {
+      raf = 0
+      const vh = window.innerHeight
+      document.querySelectorAll('.mason[data-cols="3"]').forEach((m) => {
+        const r = m.getBoundingClientRect()
+        if (r.bottom < -200 || r.top > vh + 200) return
+        const p = (r.top + r.height / 2 - vh / 2) / (vh + r.height) // about -0.5..0.5 while on screen
+        m.style.setProperty('--py', `${(p * 90).toFixed(1)}px`)
+      })
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick) }
+    tick()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf) }
+  }, [])
+}
 
 function Lightbox({ index, onClose, onStep }) {
   const item = ALL[index]
@@ -40,6 +110,8 @@ export default function Gallery() {
   const [active, setActive] = useState(GALLERY[0].key)
   const step = useCallback((d) => setOpen((i) => (i + d + ALL.length) % ALL.length), [])
   const close = useCallback(() => setOpen(null), [])
+  const cols = useCols()
+  useColumnParallax()
 
   useEffect(() => {
     const lenis = window.__lenis
@@ -86,16 +158,12 @@ export default function Gallery() {
         {GALLERY.map((g) => (
           <section key={g.key} id={g.key} className="gs">
             <div className="gs-h rv"><h2>{g.title}</h2><p>{g.note}</p><span>{String(g.items.length).padStart(2, '0')}</span></div>
-            <div className="mason">
-              {g.items.map(([id, alt], k) => {
-                n += 1
-                const i = n
-                return (
-                  <button key={id} className="tile rv" style={{ '--d': `${(k % 3) * 80}ms` }} onClick={() => setOpen(i)} aria-label={`Open photo: ${alt}`}>
-                    <img src={thumb(id)} alt={alt} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
-                  </button>
-                )
-              })}
+            <div className="mason" data-cols={cols}>
+              {toColumns(g.items.map(([id, alt]) => { n += 1; return { id, alt, i: n } }), cols).map((col, c) => (
+                <div key={c} className="mcol">
+                  {col.map((it) => <Tile key={it.id} it={it} eager={it.i < 6} onOpen={() => setOpen(it.i)} />)}
+                </div>
+              ))}
             </div>
           </section>
         ))}
