@@ -197,7 +197,7 @@ export default function App() {
       </section>
 
       <section id="suites" className="suites">
-        <div className="head rv"><span className="kicker">Space to exhale</span><h2>Suites shaped<br />by light.</h2><p>Five serene staterooms pair soft materials, generous proportions and a constant connection to the sea.</p></div>
+        <div className="head rv"><h2>Suites shaped<br />by light.</h2><p>Five serene staterooms pair soft materials, generous proportions and a constant connection to the sea.</p></div>
         <div className="sgrid">
           {SUITES.map((s, k) => (
             <figure key={s.t} className={`sc sc-${k} rv`} style={{ '--d': `${k * 100}ms` }}>
