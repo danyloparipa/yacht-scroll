@@ -177,7 +177,7 @@ export default function Gallery() {
       <footer className="foot">
         <a className="brand big" href={HOME}><span className="mono">CO</span></a>
         <nav><a href={HOME}>The yacht</a><a href={`${HOME}#enquire`}>Enquire</a></nav>
-        <small>Photography of the yacht herself, published under her former name, M/Y Confessa. Images © their respective rights holders.</small>
+        <small>Photography of M/Y CO. Images © their respective rights holders.</small>
       </footer>
 
       {open != null && <Lightbox index={open} onClose={close} onStep={step} />}

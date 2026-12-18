@@ -46,7 +46,7 @@ function Walkthrough() {
       <div className="head rv">
         <span className="kicker">Step aboard</span>
         <h2>A closer look at <em>CO.</em></h2>
-        <p>IYC walkthrough footage, originally published under the yacht’s former name, M/Y Confessa.</p>
+        <p>A walkthrough of M/Y CO, filmed by IYC Yachts.</p>
       </div>
       <div className="player rv">
         {play
@@ -56,7 +56,7 @@ function Walkthrough() {
               <span className="play"><i /></span>
             </button>}
       </div>
-      <p className="fine rv">Video by IYC Yachts, originally published as M/Y Confessa. <a href="https://www.youtube.com/watch?v=r5CxUlgDFS0" target="_blank" rel="noopener">Watch on YouTube</a>. The walkthrough is not confirmation of current charter availability.</p>
+      <p className="fine rv">Video by IYC Yachts. <a href="https://www.youtube.com/watch?v=r5CxUlgDFS0" target="_blank" rel="noopener">Watch on YouTube</a>. The walkthrough is not confirmation of current charter availability.</p>
     </section>
   )
 }
@@ -223,7 +223,7 @@ export default function App() {
       <footer className="foot">
         <a className="brand big" href="#home"><span className="mono">CO</span></a>
         <nav>{NAV.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</nav>
-        <small>Specifications and yacht imagery via <a href="https://iyc.com/yachts/confessa" target="_blank" rel="noopener">IYC’s listing under the former name, Confessa</a>. Images © their respective rights holders. The opening film is a digital rendering made from photographs of CO.</small>
+        <small>Specifications and yacht imagery via <a href="https://iyc.com/yachts/confessa" target="_blank" rel="noopener">IYC’s listing</a>. Images © their respective rights holders. The opening film is a digital rendering made from photographs of CO.</small>
       </footer>
     </>
   )
