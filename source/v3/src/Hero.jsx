@@ -1,22 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 
-// One unbroken flight around CO, scrubbed by scroll: a high three-quarter aerial -> a 180-degree orbit -> down over
-// the foredeck (sped up, so it passes rather than lingers) -> through the glass into the main salon -> into the master
-// suite. A single take, no cuts (Higgsfield magi_2 job faeec479). The canvas is sticky inside a tall section;
-// frames load coarse-to-fine.
+// One unbroken walkthrough of CO, scrubbed by scroll: an orbit from her starboard bow round to the stern -> in over the
+// pool and up to the upper deck terrace -> through the sky lounge and down the stairs -> the main salon and dining ->
+// along the corridor into the master suite. Three Higgsfield magi_2 takes (1118d3b9, 2bb77873, ccd41730), each starting
+// on the previous take's last frame, so there are no cuts; duplicate frames and a morph at the bow were removed.
+// The canvas is sticky inside a tall section; frames load coarse-to-fine.
 
 const SPECS = [['40.8', 'm', 'Length'], ['8.5', 'm', 'Beam'], ['10', '', 'Guests'], ['9', '', 'Crew'], ['17', 'kn', 'Top speed'], ['4,000', 'nm', 'Range at 11 kn']]
 
 // seg = chapter index; from/to = position inside that chapter; at = where the copy sits
 const BEATS = [
-  { seg: 0, from: 0, to: 0.8, at: 'hero' },
-  { seg: 1, from: 0.05, to: 0.5, at: 'specs' },
-  { seg: 1, from: 0.6, to: 1.0, at: 'left', kicker: 'Underway', title: ['A different', 'kind of away.'], body: 'A clean white hull, launched by Benetti in 2024.' },
-  { seg: 3, from: 0.3, to: 0.9, at: 'left', kicker: 'The main salon', title: ['Step', 'inside.'], body: 'Soft cream sofas, warm wood and glass on every side.' },
-  { seg: 4, from: 0.08, to: 0.5, at: 'left', kicker: 'The master suite', title: ['Wake up', 'to the sea.'], body: 'A full-beam master cabin on the main deck, with a wide window onto the water.' },
-  { seg: 4, from: 0.62, to: 1.01, at: 'end', kicker: 'Step aboard', title: ['Your days at sea', 'are waiting.'], cta: true },
+  { seg: 0, from: 0, to: 0.55, at: 'hero' },
+  { seg: 0, from: 0.6, to: 1.0, at: 'specs' },
+  { seg: 1, from: 0.3, to: 0.85, at: 'left', kicker: 'Come aboard', title: ['A different', 'kind of away.'], body: 'In over the pool and up to the upper deck terrace, set around a round teak table.' },
+  { seg: 2, from: 0.1, to: 0.8, at: 'left', kicker: 'The sky lounge', title: ['Light on', 'every side.'], body: 'Oak floors, cognac leather and windows from end to end on the upper deck.' },
+  { seg: 3, from: 0.25, to: 0.8, at: 'left', kicker: 'The main salon', title: ['Step', 'inside.'], body: 'Curved sofas under a round ceiling, then dining for ten beside the sea.' },
+  { seg: 4, from: 0.35, to: 0.7, at: 'left', kicker: 'The master suite', title: ['Wake up', 'to the sea.'], body: 'A full-beam master cabin forward on the main deck, with a wide window onto the water.' },
+  { seg: 4, from: 0.78, to: 1.01, at: 'end', kicker: 'Step aboard', title: ['Your days at sea', 'are waiting.'], cta: true },
 ]
-const CHAPTERS = ['From above', 'Underway', 'Over the deck', 'The main salon', 'The master suite']
+const CHAPTERS = ['Around her', 'Come aboard', 'The sky lounge', 'The main salon', 'The master suite']
 // phones crop the 16:9 film to portrait: where the yacht sits (0..1 across) at each keyframe
 const FOCUS = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
 
