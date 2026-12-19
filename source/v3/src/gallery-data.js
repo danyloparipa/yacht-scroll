@@ -48,33 +48,17 @@ const RAW = [
     ['main-09', 'Main salon dining chairs and mirror'],
     ['main-10', 'Marble and brass coffee table in the main salon'],
     ['main-11', 'Dining chairs in the main salon'],
-    ['main-12', 'Aft deck lounger at sunset'],
   ] },
   { key: 'master', title: 'Master suite', note: 'Full beam, forward on the main deck', items: [
-    ['master-01', 'Master suite bed with sea-view window'],
-    ['master-02', 'Master suite from the entrance'],
-    ['master-03', 'Master suite bed beside the hull window'],
-    ['master-04', 'Master suite bed and cushions'],
     ['master-05', 'Master suite desk by the window'],
     ['master-06', 'Blue armchair in the master suite'],
   ] },
   { key: 'cabins', title: 'Guest cabins', note: 'VIP and twin cabins on the lower deck', items: [
-    ['cabins-01', 'VIP cabin'],
-    ['cabins-02', 'VIP cabin bed'],
-    ['cabins-03', 'Twin cabin'],
     ['cabins-04', 'Twin cabin, looking aft'],
   ] },
   { key: 'baths', title: 'Bathrooms', note: 'Marble, glass and soft light', items: [
     ['baths-01', 'Day head with stone vanity'],
-    ['baths-02', 'Guest bathroom vanity and shower'],
-    ['baths-03', 'Guest bathroom with marble shower'],
-    ['baths-04', 'Guest bathroom vanity'],
-    ['baths-05', 'Master bathroom vanity and blue marble'],
-    ['baths-06', 'Master bathroom double vanity'],
-    ['baths-07', 'Master bathroom walk-in shower'],
-    ['baths-08', 'VIP bathroom with glass shower'],
     ['baths-09', 'Master bathroom blue marble shower'],
-    ['baths-10', 'Master bathroom vanity in blue marble'],
   ] },
 ]
 
@@ -94,6 +78,6 @@ export const GALLERY = RAW.map((g) => ({ ...g, items: spread(g.items) }))
 // The marquee rows on the home page: one row of decks, one of rooms, one of bathrooms and details.
 export const MARQUEE_ROWS = [
   ['exterior-01', 'sun-01', 'upper-01', 'main-06', 'sun-06', 'exterior-04', 'upper-03', 'main-07'],
-  ['main-01', 'master-01', 'cabins-01', 'upper-04', 'main-03', 'master-03', 'cabins-03', 'main-02'],
-  ['baths-05', 'baths-02', 'sun-04', 'baths-07', 'upper-06', 'baths-03', 'main-08', 'baths-06'],
+  ['main-01', 'master-05', 'cabins-04', 'upper-04', 'main-03', 'master-06', 'main-04', 'main-02'],
+  ['baths-01', 'main-10', 'sun-04', 'baths-09', 'upper-06', 'main-11', 'main-08', 'upper-08'],
 ]

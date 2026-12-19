@@ -5,11 +5,11 @@ import { full } from './gallery-data.js'
 const SCALE = [4, 5, 6, 5, 6, 8, 9]
 const IMAGES = [
   ['exterior-04', 'CO at anchor at dusk, her decks lit'],
-  ['baths-06', 'Master bathroom double vanity in marble and glass'],
+  ['baths-09', 'Marble shower and brushed-steel fittings'],
   ['main-10', 'Marble and brass table with flowers in the main salon'],
-  ['main-12', 'Aft deck lounger at sunset'],
+  ['main-11', 'Quilted leather dining chairs in the main salon'],
   ['main-03', 'Main deck dining room'],
-  ['master-04', 'Master suite bed and cushions'],
+  ['master-05', 'Blue leather chaise by the master suite window'],
   ['upper-01', 'Foredeck lounge on the upper deck'],
 ]
 

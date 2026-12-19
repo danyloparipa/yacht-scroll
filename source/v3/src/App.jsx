@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Hero from './Hero.jsx'
 import EdgeMarquee from './EdgeMarquee.jsx'
-import { ParallaxHeader, useParallax } from './Parallax.jsx'
+import { useParallax } from './Parallax.jsx'
 import ZoomParallax from './ZoomParallax.jsx'
 import Yacht3D from './Yacht3D.jsx'
 import { MARQUEE_ROWS, GALLERY, thumb } from './gallery-data.js'
@@ -176,7 +176,6 @@ export default function App() {
 
       <Hero />
 
-      <ParallaxHeader />
 
       <section className="intro-band" id="experience">
         <div className="ib rv">
