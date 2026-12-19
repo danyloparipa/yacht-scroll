@@ -8,7 +8,7 @@ import { MARQUEE_ROWS, GALLERY, thumb } from './gallery-data.js'
 
 const img = p => `${import.meta.env.BASE_URL}img/${p}`
 
-const NAV = [['#experience', 'The Experience'], ['#model', '3D'], ['#decks', 'Decks'], ['#suites', 'Suites'], ['#tour', 'Gallery'], ['#toys', 'Toys'], ['#crew', 'Crew'], ['#enquire', 'Seasons']]
+const NAV = [['#experience', 'The Experience'], ['#model', '3D'], ['#decks', 'Decks'], ['#plan', 'Plan'], ['#suites', 'Suites'], ['#tour', 'Gallery'], ['#toys', 'Toys'], ['#crew', 'Crew'], ['#enquire', 'Seasons']]
 
 const DECKS = [
   ['01', 'The jacuzzi deck', 'A jacuzzi set into the teak aft deck, lounges all around and the sea at eye level.'],
@@ -197,6 +197,17 @@ export default function App() {
           <div className="rv"><span className="kicker">On deck</span><h2>Made for<br />open water.</h2></div>
           <ol>{DECKS.map(([n, t, d], k) => <li key={n} className="rv" style={{ '--d': `${k * 90}ms` }}><span>{n}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}</ol>
         </div>
+      </section>
+
+      <section id="plan" className="plan">
+        <div className="plan-head rv">
+          <span className="kicker">General arrangement</span>
+          <h2>Every deck,<br /><em>to scale.</em></h2>
+          <p>Profile, sun deck, upper deck, main deck and lower deck, drawn at 1:75. Tap the plan to open it full size.</p>
+        </div>
+        <a className="plan-img rv" href={img('plan/ga-full.webp')} target="_blank" rel="noopener">
+          <img src={img('plan/ga.webp')} alt="General arrangement of CO: profile, sun deck, upper deck, main deck and lower deck" loading="lazy" decoding="async" width="2000" height="2046" />
+        </a>
       </section>
 
       <section id="suites" className="suites">

@@ -407,3 +407,13 @@ section.zp { --z0: .25 }
 .m3d-stage canvas { display: block; width: 100%; height: 100% }
 .m3d-hint { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: rgba(247, 244, 238, .7); pointer-events: none; padding: 10px 18px; border: 1px solid rgba(247, 244, 238, .25); border-radius: 99px; backdrop-filter: blur(6px) }
 @media (max-width: 860px) { .m3d-head { grid-template-columns: 1fr; gap: 18px } .m3d-stage { height: 70vh } }
+
+/* general arrangement */
+.plan { background: var(--paper); padding: clamp(64px, 9vw, 140px) var(--pad) }
+.plan-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: clamp(28px, 4vw, 56px) }
+.plan-head .kicker { grid-column: 1 / -1 }
+.plan-head h2 { font-size: clamp(54px, 7.4vw, 124px) }
+.plan-head p { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.7; color: var(--ink-2); max-width: 46ch }
+.plan-img { display: block; background: #fff; border-radius: 18px; padding: clamp(10px, 2vw, 28px); box-shadow: 0 1px 0 var(--line); cursor: zoom-in; max-width: 1100px; margin: 0 auto }
+.plan-img img { width: 100%; height: auto; display: block }
+@media (max-width: 860px) { .plan-head { grid-template-columns: 1fr; gap: 18px } }
