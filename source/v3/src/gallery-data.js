@@ -14,7 +14,6 @@ const RAW = [
     ['exterior-03', 'CO running ahead of her wake'],
     ['exterior-04', 'CO at anchor at dusk'],
     ['exterior-05', 'CO lit at night, underwater lights glowing'],
-    ['exterior-06', 'CO at anchor, seen from high above'],
   ] },
   { key: 'sun', title: 'Sun deck', note: 'The highest deck, open to the horizon', items: [
     ['sun-01', 'Sun deck lounge under the hardtop'],

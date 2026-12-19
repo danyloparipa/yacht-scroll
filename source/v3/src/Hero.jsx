@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
-// One unbroken flight around CO at anchor, scrubbed by scroll: a high three-quarter aerial from the stern -> a
-// 180-degree orbit along her side -> bow on. A single take, no cuts (Higgsfield magi_2 job 7ecc3df4), opening on
-// Ross's own aerial photograph. The canvas is sticky inside a tall section; frames load coarse-to-fine.
+// One unbroken flight around CO, scrubbed by scroll: a high three-quarter aerial -> a 180-degree orbit -> down over
+// the foredeck (sped up, so it passes rather than lingers) -> through the glass into the main salon -> into the master
+// suite. A single take, no cuts (Higgsfield magi_2 job faeec479). The canvas is sticky inside a tall section;
+// frames load coarse-to-fine.
 
 const SPECS = [['40.8', 'm', 'Length'], ['8.5', 'm', 'Beam'], ['10', '', 'Guests'], ['9', '', 'Crew'], ['17', 'kn', 'Top speed'], ['4,000', 'nm', 'Range at 11 kn']]
 
@@ -10,15 +11,17 @@ const SPECS = [['40.8', 'm', 'Length'], ['8.5', 'm', 'Beam'], ['10', '', 'Guests
 const BEATS = [
   { seg: 0, from: 0, to: 0.8, at: 'hero' },
   { seg: 1, from: 0.05, to: 0.5, at: 'specs' },
-  { seg: 1, from: 0.6, to: 1.0, at: 'left', kicker: 'At anchor', title: ['A different', 'kind of away.'], body: 'A clean white hull, launched by Benetti in 2024.' },
-  { seg: 2, from: 0.45, to: 1.01, at: 'end', kicker: 'Step aboard', title: ['Your days at sea', 'are waiting.'], cta: true },
+  { seg: 1, from: 0.6, to: 1.0, at: 'left', kicker: 'Underway', title: ['A different', 'kind of away.'], body: 'A clean white hull, launched by Benetti in 2024.' },
+  { seg: 3, from: 0.3, to: 0.9, at: 'left', kicker: 'The main salon', title: ['Step', 'inside.'], body: 'Soft cream sofas, warm wood and glass on every side.' },
+  { seg: 4, from: 0.08, to: 0.5, at: 'left', kicker: 'The master suite', title: ['Wake up', 'to the sea.'], body: 'A full-beam master cabin on the main deck, with a wide window onto the water.' },
+  { seg: 4, from: 0.62, to: 1.01, at: 'end', kicker: 'Step aboard', title: ['Your days at sea', 'are waiting.'], cta: true },
 ]
-const CHAPTERS = ['From above', 'Alongside', 'Bow on']
+const CHAPTERS = ['From above', 'Underway', 'Over the deck', 'The main salon', 'The master suite']
 // phones crop the 16:9 film to portrait: where the yacht sits (0..1 across) at each keyframe
-const FOCUS = [0.5, 0.5, 0.5, 0.5]
+const FOCUS = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
 
 function beatRange(b, segments) {
-  const [a, z] = segments?.[b.seg] || [b.seg / 3, (b.seg + 1) / 3]
+  const [a, z] = segments?.[b.seg] || [b.seg / 5, (b.seg + 1) / 5]
   return [a + (z - a) * b.from, a + (z - a) * b.to]
 }
 
@@ -216,9 +219,9 @@ export default function Hero() {
   }, [meta.count, full, prev, head])
 
   return (
-    <section ref={section} className="hero" id="home" style={{ height: '760vh' }}>
+    <section ref={section} className="hero" id="home" style={{ height: '1000vh' }}>
       <div className="hero-stick">
-        <canvas ref={canvas} className={`hero-cv ${ready ? 'on' : ''}`} aria-label="Film: one flight around CO at anchor, from her stern round to her bow" role="img" />
+        <canvas ref={canvas} className={`hero-cv ${ready ? 'on' : ''}`} aria-label="Film: one flight around CO at sea, down over her decks, into her main salon and master suite" role="img" />
         <div className="hero-shade" />
         {BEATS.map((b, k) => (
           <div key={k} ref={el => (beatEls.current[k] = el)} className={`beat beat-${b.at} ${k === 0 ? 'first' : ''}`}>
