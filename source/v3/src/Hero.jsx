@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
-// One unbroken walkthrough of CO, scrubbed by scroll: an orbit from her starboard bow round to the stern -> in over the
-// pool and up to the upper deck terrace -> through the sky lounge and down the stairs -> the main salon and dining ->
-// along the corridor into the master suite. Three Higgsfield magi_2 takes (1118d3b9, 2bb77873, ccd41730), each starting
-// on the previous take's last frame, so there are no cuts; duplicate frames and a morph at the bow were removed.
+// A walkthrough of CO, scrubbed by scroll: an orbit from her starboard bow round to the stern -> in over the pool and up
+// to the upper deck terrace (magi_2 take 1118d3b9, frames 1-240) -> the sky lounge -> the main salon and dining -> the
+// master suite. Each room is its own magi_2 take that starts on a real photo of that room (7a302b8e re-shot as e1984904
+// with the TV off, edf9f6a9, c2355e01 with the old name taken off the pillows), so the furniture is the real furniture.
+// Rooms are joined by a short fade through black, as if passing through a door.
 // The canvas is sticky inside a tall section; frames load coarse-to-fine.
 
 const SPECS = [['40.8', 'm', 'Length'], ['8.5', 'm', 'Beam'], ['10', '', 'Guests'], ['9', '', 'Crew'], ['17', 'kn', 'Top speed'], ['4,000', 'nm', 'Range at 11 kn']]
