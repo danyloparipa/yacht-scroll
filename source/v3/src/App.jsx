@@ -3,12 +3,11 @@ import Hero from './Hero.jsx'
 import EdgeMarquee from './EdgeMarquee.jsx'
 import { useParallax } from './Parallax.jsx'
 import ZoomParallax from './ZoomParallax.jsx'
-import Yacht3D from './Yacht3D.jsx'
 import { MARQUEE_ROWS, GALLERY, thumb } from './gallery-data.js'
 
 const img = p => `${import.meta.env.BASE_URL}img/${p}`
 
-const NAV = [['#experience', 'The Experience'], ['#model', '3D'], ['#decks', 'Decks'], ['#plan', 'Plan'], ['#suites', 'Suites'], ['#tour', 'Gallery'], ['#toys', 'Toys'], ['#crew', 'Crew'], ['#enquire', 'Seasons']]
+const NAV = [['#experience', 'The Experience'], ['#decks', 'Decks'], ['#plan', 'Plan'], ['#suites', 'Suites'], ['#tour', 'Gallery'], ['#toys', 'Toys'], ['#crew', 'Crew'], ['#enquire', 'Seasons']]
 
 const DECKS = [
   ['01', 'The jacuzzi deck', 'A jacuzzi set into the teak aft deck, lounges all around and the sea at eye level.'],
@@ -185,7 +184,6 @@ export default function App() {
         <p className="rv" style={{ '--d': '120ms' }}>CO brings the outside in. Open terraces meet the water; quiet corners invite a slower morning; generous spaces turn a passing view into the whole day. Designed around the feeling of being close to the sea, every deck offers a new way to settle in.</p>
       </section>
 
-      <Yacht3D />
 
       <section id="decks" className="decks">
         <figure className="decks-ph rv" data-px>
