@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
 // A walkthrough of CO, scrubbed by scroll. It opens on a true bird's-eye view from straight overhead (a real drone
-// photo), then the camera comes down and round her stern quarter (magi_2 take 6e6fe2b0) -> the sky lounge -> the main
-// lounge and dining -> the master suite. Each room is its own magi_2 take that starts on a real photo of that room and
+// photo), then the camera comes down and round her a full half turn to dead astern, flies in over the pool and through
+// the aft deck doors (magi_2 takes 6e6fe2b0 then da88939c, which starts on the first take's last frame and is cut at
+// the doorway) -> the main lounge and dining -> the sky lounge -> the master suite. Each room is its own magi_2 take that starts on a real photo of that room and
 // holds the wide framing with a slow sideways drift (20d2e2ab, 32552573, b7255250 with the old name taken off the
 // pillows), so the whole room shows. On phones the portrait crop pans across each room (see enc2.sh).
 // Rooms are joined by a short fade through black, as if passing through a door.
@@ -14,13 +15,14 @@ const SPECS = [['40.8', 'm', 'Length'], ['8.5', 'm', 'Beam'], ['10', '', 'Guests
 const BEATS = [
   { seg: 0, from: 0, to: 0.55, at: 'hero' },
   { seg: 0, from: 0.6, to: 1.0, at: 'specs' },
-  { seg: 1, from: 0.3, to: 0.85, at: 'left', kicker: 'Come aboard', title: ['A different', 'kind of away.'], body: 'Three decks of teak, with the pool set into the aft deck by the water.' },
-  { seg: 2, from: 0.1, to: 0.8, at: 'left', kicker: 'The sky lounge', title: ['Light on', 'every side.'], body: 'Oak floors, cognac leather and windows from end to end on the upper deck.' },
-  { seg: 3, from: 0.25, to: 0.8, at: 'left', kicker: 'The main lounge', title: ['Step', 'inside.'], body: 'Curved sofas under a round ceiling, then dining for ten beside the sea.' },
+  { seg: 1, from: 0.08, to: 0.45, at: 'left', kicker: 'Around her', title: ['A different', 'kind of away.'], body: 'Three decks of teak, with the pool set into the aft deck by the water.' },
+  { seg: 1, from: 0.58, to: 0.95, at: 'left', kicker: 'Come aboard', title: ['In from', 'the stern.'], body: 'Over the pool, across the aft deck and in through the glass doors.' },
+  { seg: 2, from: 0.25, to: 0.8, at: 'left', kicker: 'The main lounge', title: ['Step', 'inside.'], body: 'Curved sofas under a round ceiling, then dining for ten beside the sea.' },
+  { seg: 3, from: 0.1, to: 0.8, at: 'left', kicker: 'The sky lounge', title: ['Light on', 'every side.'], body: 'Oak floors, cognac leather and windows from end to end on the upper deck.' },
   { seg: 4, from: 0.35, to: 0.7, at: 'left', kicker: 'The master suite', title: ['Wake up', 'to the sea.'], body: 'A full-beam master cabin forward on the main deck, with a wide window onto the water.' },
   { seg: 4, from: 0.78, to: 1.01, at: 'end', kicker: 'Step aboard', title: ['Your days at sea', 'are waiting.'], cta: true },
 ]
-const CHAPTERS = ['From above', 'Around her', 'The sky lounge', 'The main lounge', 'The master suite']
+const CHAPTERS = ['From above', 'Around her', 'The main lounge', 'The sky lounge', 'The master suite']
 // phones crop the 16:9 film to portrait: where the yacht sits (0..1 across) at each keyframe
 const FOCUS = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
 
@@ -225,7 +227,7 @@ export default function Hero() {
   return (
     <section ref={section} className="hero" id="home" style={{ height: '1000vh' }}>
       <div className="hero-stick">
-        <canvas ref={canvas} className={`hero-cv ${ready ? 'on' : ''}`} aria-label="Film: CO seen from straight overhead, then down around her decks and into her sky lounge, main lounge and master suite" role="img" />
+        <canvas ref={canvas} className={`hero-cv ${ready ? 'on' : ''}`} aria-label="Film: CO seen from straight overhead, then round her stern, in through the aft deck doors, and through her main lounge, sky lounge and master suite" role="img" />
         <div className="hero-shade" />
         {BEATS.map((b, k) => (
           <div key={k} ref={el => (beatEls.current[k] = el)} className={`beat beat-${b.at} ${k === 0 ? 'first' : ''}`}>
