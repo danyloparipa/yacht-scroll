@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 
-// A walkthrough of CO, scrubbed by scroll: an orbit from her starboard bow round to the stern -> in over the pool and up
-// to the upper deck terrace (magi_2 take 1118d3b9, frames 1-240) -> the sky lounge -> the main salon and dining -> the
-// master suite. Each room is its own magi_2 take that starts on a real photo of that room (7a302b8e re-shot as e1984904
-// with the TV off, edf9f6a9, c2355e01 with the old name taken off the pillows), so the furniture is the real furniture.
+// A walkthrough of CO, scrubbed by scroll. It opens on a true bird's-eye view from straight overhead (a real drone
+// photo), then the camera comes down and round her stern quarter (magi_2 take 6e6fe2b0) -> the sky lounge -> the main
+// lounge and dining -> the master suite. Each room is its own magi_2 take that starts on a real photo of that room and
+// holds the wide framing with a slow sideways drift (20d2e2ab, 32552573, b7255250 with the old name taken off the
+// pillows), so the whole room shows. On phones the portrait crop pans across each room (see enc2.sh).
 // Rooms are joined by a short fade through black, as if passing through a door.
 // The canvas is sticky inside a tall section; frames load coarse-to-fine.
 
@@ -13,13 +14,13 @@ const SPECS = [['40.8', 'm', 'Length'], ['8.5', 'm', 'Beam'], ['10', '', 'Guests
 const BEATS = [
   { seg: 0, from: 0, to: 0.55, at: 'hero' },
   { seg: 0, from: 0.6, to: 1.0, at: 'specs' },
-  { seg: 1, from: 0.3, to: 0.85, at: 'left', kicker: 'Come aboard', title: ['A different', 'kind of away.'], body: 'In over the pool and up to the upper deck terrace, set around a round teak table.' },
+  { seg: 1, from: 0.3, to: 0.85, at: 'left', kicker: 'Come aboard', title: ['A different', 'kind of away.'], body: 'Three decks of teak, with the pool set into the aft deck by the water.' },
   { seg: 2, from: 0.1, to: 0.8, at: 'left', kicker: 'The sky lounge', title: ['Light on', 'every side.'], body: 'Oak floors, cognac leather and windows from end to end on the upper deck.' },
-  { seg: 3, from: 0.25, to: 0.8, at: 'left', kicker: 'The main salon', title: ['Step', 'inside.'], body: 'Curved sofas under a round ceiling, then dining for ten beside the sea.' },
+  { seg: 3, from: 0.25, to: 0.8, at: 'left', kicker: 'The main lounge', title: ['Step', 'inside.'], body: 'Curved sofas under a round ceiling, then dining for ten beside the sea.' },
   { seg: 4, from: 0.35, to: 0.7, at: 'left', kicker: 'The master suite', title: ['Wake up', 'to the sea.'], body: 'A full-beam master cabin forward on the main deck, with a wide window onto the water.' },
   { seg: 4, from: 0.78, to: 1.01, at: 'end', kicker: 'Step aboard', title: ['Your days at sea', 'are waiting.'], cta: true },
 ]
-const CHAPTERS = ['Around her', 'Come aboard', 'The sky lounge', 'The main salon', 'The master suite']
+const CHAPTERS = ['From above', 'Around her', 'The sky lounge', 'The main lounge', 'The master suite']
 // phones crop the 16:9 film to portrait: where the yacht sits (0..1 across) at each keyframe
 const FOCUS = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
 
@@ -224,7 +225,7 @@ export default function Hero() {
   return (
     <section ref={section} className="hero" id="home" style={{ height: '1000vh' }}>
       <div className="hero-stick">
-        <canvas ref={canvas} className={`hero-cv ${ready ? 'on' : ''}`} aria-label="Film: one flight around CO at sea, down over her decks, into her main salon and master suite" role="img" />
+        <canvas ref={canvas} className={`hero-cv ${ready ? 'on' : ''}`} aria-label="Film: CO seen from straight overhead, then down around her decks and into her sky lounge, main lounge and master suite" role="img" />
         <div className="hero-shade" />
         {BEATS.map((b, k) => (
           <div key={k} ref={el => (beatEls.current[k] = el)} className={`beat beat-${b.at} ${k === 0 ? 'first' : ''}`}>

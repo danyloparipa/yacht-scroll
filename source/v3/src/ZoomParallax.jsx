@@ -6,8 +6,8 @@ const SCALE = [4, 5, 6, 5, 6, 8, 9]
 const IMAGES = [
   ['exterior-04', 'CO at anchor at dusk, her decks lit'],
   ['baths-09', 'Marble shower and brushed-steel fittings'],
-  ['main-10', 'Marble and brass table with flowers in the main salon'],
-  ['main-11', 'Quilted leather dining chairs in the main salon'],
+  ['main-10', 'Marble and brass table with flowers in the main lounge'],
+  ['main-11', 'Quilted leather dining chairs in the main lounge'],
   ['main-03', 'Main deck dining room'],
   ['master-05', 'Blue leather chaise by the master suite window'],
   ['upper-01', 'Foredeck lounge on the upper deck'],

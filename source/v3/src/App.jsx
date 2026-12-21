@@ -18,7 +18,7 @@ const DECKS = [
 const SUITES = [
   { src: 'suite-master.webp', t: 'Owner’s suite', d: 'A full-size bed, wide hull windows and the water just outside.' },
   { src: 'suite-vip.webp', t: 'Guest suites', d: 'Calm, contemporary cabins designed for unhurried mornings and restful nights.' },
-  { src: 'suite-salon.webp', t: 'The main salon', d: 'Curved sofas under a round ceiling, glass on both sides, open to the jacuzzi deck.' },
+  { src: 'suite-salon.webp', t: 'The main lounge', d: 'Curved sofas under a round ceiling, glass on both sides, open to the jacuzzi deck.' },
 ]
 const TOYS = [
   ['toy-axopar-800.webp', 'Axopar 37 XC', 'Cross Cabin chase boat'],
