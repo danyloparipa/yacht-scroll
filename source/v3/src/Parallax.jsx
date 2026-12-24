@@ -16,7 +16,7 @@ export function ParallaxHeader() {
       <div className="plx-pin">
         <div className="plx-layers">
           <img data-rise="-.08" className="plx-l plx-sky" src={src('L1_sky')} srcSet={set('L1_sky')} sizes="100vw" alt="" decoding="async" />
-          <img data-rise=".88" className="plx-l plx-box" src={src('L2_island')} srcSet={set('L2_island')} sizes="(max-width: 760px) 220vw, 100vw" alt="" decoding="async" />
+          <img data-rise=".88" className="plx-l plx-box" src={src('L2_isle')} srcSet={set('L2_isle')} sizes="(max-width: 760px) 220vw, 100vw" alt="" decoding="async" />
           <div data-rise=".06" className="plx-l plx-title">
             <span className="kicker">Benetti Oasis 40M · 2024</span>
             <h2>Into the blue.</h2>
