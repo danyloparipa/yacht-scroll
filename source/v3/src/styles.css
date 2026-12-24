@@ -155,13 +155,36 @@ h3 { font: 400 clamp(24px, 2vw, 30px)/1.1 var(--serif) }
 .sc figcaption p { margin-top: 4px; font-size: 14px; color: var(--ink-2) }
 
 .toys { background: var(--navy); color: var(--foam) }
-.toys h2 em, .toys .head p, .toys .kicker, .toys .fine { color: rgba(247, 244, 238, .7) }
-.trow { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 24px) }
-.toy .ph { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #e9edf0 }
-.toy img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease) }
-.toy:hover img { transform: scale(1.05) }
-.toy .n { display: block; margin: 16px 0 6px; font: 400 14px var(--serif); color: var(--brass) }
-.toy p { margin-top: 4px; font-size: 14px; color: rgba(247, 244, 238, .7) }
+.toys h2 em, .toys-h p, .toys .kicker, .toys .fine { color: rgba(247, 244, 238, .7) }
+.toys-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); align-items: start; max-width: 1560px; margin: 0 auto }
+.toys-stage { position: sticky; top: 104px }
+.toys-frame { position: relative; aspect-ratio: 4 / 5; max-height: calc(100svh - 180px); overflow: hidden; border-radius: 18px; background: var(--navy-2) }
+.toys-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.07); transition: opacity .7s var(--ease), transform 1.6s var(--ease) }
+.toys-frame img.on { opacity: 1; transform: none }
+.toys-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font: 500 11px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(247, 244, 238, .6) }
+.toys-h h2 { margin: 18px 0 18px }
+.toys-h p { max-width: 44ch; font-size: 15px }
+.toys-list { list-style: none; margin-top: clamp(36px, 6vh, 64px); border-top: 1px solid rgba(247, 244, 238, .16) }
+.toy button { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: baseline; gap: 18px; width: 100%; padding: clamp(16px, 2.3vh, 26px) 0; border-bottom: 1px solid rgba(247, 244, 238, .16); text-align: left; color: var(--foam); opacity: .4; transition: opacity .5s var(--ease), padding-left .6s var(--ease) }
+.toy.on button { opacity: 1; padding-left: 14px }
+.toy button:focus-visible { outline: 1px solid var(--brass); outline-offset: 4px }
+.toy .tm { display: none }
+.toy .n { font: 400 15px var(--serif); color: var(--brass) }
+.toy .t { font: 400 clamp(30px, 3.5vw, 58px)/1.02 var(--serif); letter-spacing: -.01em }
+.toy .d { max-width: 24ch; font-size: 14px; text-align: right; color: rgba(247, 244, 238, .72) }
+@media (max-width: 900px) {
+  .toys-g { display: block }
+  .toys-stage { display: none }
+  .toys-list { display: flex; gap: 14px; margin: 32px calc(var(--pad) * -1) 0; padding: 0 var(--pad); border: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); scrollbar-width: none }
+  .toys-list::-webkit-scrollbar { display: none }
+  .toy { flex: 0 0 min(76vw, 400px); scroll-snap-align: start }
+  .toy button, .toy.on button { display: block; padding: 0; border: 0; opacity: 1 }
+  .toy .tm { display: block; aspect-ratio: 4 / 5; margin-bottom: 14px; overflow: hidden; border-radius: 14px; background: var(--navy-2) }
+  .toy .tm img { width: 100%; height: 100%; object-fit: cover }
+  .toy .n, .toy .t, .toy .d { display: block }
+  .toy .t { margin: 4px 0; font-size: 30px }
+  .toy .d { max-width: none; text-align: left }
+}
 
 .element { background: var(--paper) }
 .egrid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.6vw, 24px) }
@@ -259,7 +282,7 @@ h3 { font: 400 clamp(24px, 2vw, 30px)/1.1 var(--serif) }
   .cue { display: none }
   .intro-band, .decks, .crew, .enq { grid-template-columns: 1fr }
   .head { grid-template-columns: 1fr }
-  .sgrid, .egrid, .trow { grid-template-columns: 1fr }
+  .sgrid, .egrid { grid-template-columns: 1fr }
   .sc-0 { grid-row: auto } .sc-0 .ph { height: auto; aspect-ratio: 4 / 3; min-height: 0 }
   .crew-l { position: static }
   .crew .fine { grid-column: 1 }

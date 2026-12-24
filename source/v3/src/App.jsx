@@ -132,6 +132,37 @@ function Enquiry() {
   )
 }
 
+function Toys() {
+  const [on, setOn] = useState(0)
+  const nn = k => String(k + 1).padStart(2, '0')
+  return (
+    <section id="toys" className="toys">
+      <div className="toys-g">
+        <div className="toys-stage rv" aria-hidden="true">
+          <div className="toys-frame">
+            {TOYS.map(([src], k) => <img key={src} className={k === on ? 'on' : ''} src={img(src)} alt="" loading="lazy" decoding="async" />)}
+          </div>
+          <div className="toys-cap"><span>{nn(on)} / {nn(TOYS.length - 1)}</span><span>{TOYS[on][2]}</span></div>
+        </div>
+        <div className="toys-r">
+          <div className="toys-h rv"><span className="kicker">Your private playground</span><h2>More ways to<br />meet the water.</h2><p>From a capable chase boat to effortless underwater exploration, every day can move at a different pace.</p></div>
+          <ul className="toys-list rv">
+            {TOYS.map(([src, t, d], k) => (
+              <li key={t} className={`toy${k === on ? ' on' : ''}`} onMouseEnter={() => setOn(k)}>
+                <button type="button" onFocus={() => setOn(k)} onClick={() => setOn(k)}>
+                  <span className="tm"><img src={img(src)} alt={t} loading="lazy" decoding="async" /></span>
+                  <span className="n">{nn(k)}</span><span className="t">{t}</span><span className="d">{d}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="fine rv">Representative product imagery. Final onboard inventory, models and availability are confirmed with each charter enquiry.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function App() {
   const bar = useRef(null)
   const [menu, setMenu] = useState(false)
@@ -213,19 +244,7 @@ export default function App() {
 
       <Tour />
 
-      <section id="toys" className="toys">
-        <div className="head rv"><span className="kicker">Your private playground</span><h2>More ways to<br />meet the water.</h2><p>From a capable chase boat to effortless underwater exploration, every day can move at a different pace.</p></div>
-        <div className="trow">
-          {TOYS.map(([src, t, d], k) => (
-            <article key={t} className="toy rv" style={{ '--d': `${k * 70}ms` }}>
-              <div className="ph" data-px><img src={img(src)} alt={t} loading="lazy" decoding="async" /></div>
-              <span className="n">{String(k + 1).padStart(2, '0')}</span>
-              <h3>{t}</h3><p>{d}</p>
-            </article>
-          ))}
-        </div>
-        <p className="fine rv">Representative product imagery. Final onboard inventory, models and availability are confirmed with each charter enquiry.</p>
-      </section>
+      <Toys />
 
       <ZoomParallax />
 
