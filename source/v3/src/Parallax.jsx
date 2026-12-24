@@ -5,29 +5,34 @@ const set = (n) => `${src(n + '-s')} 1200w, ${src(n)} 2200w`
 
 /**
  * Layered parallax header, after Osmo's parallax layers: one real photograph of CO split into sky, island and
- * sea-plus-yacht layers, with the title sitting between the island and the yacht. As the header scrolls past,
- * the back layers sink faster than the front ones, so the scene opens up in depth.
+ * sea-plus-yacht layers, with the title sitting between the island and the yacht. The header is pinned while
+ * you scroll: it opens on sky and title only, then the island and the sea rise into frame at different speeds
+ * and the yacht comes up in front of the title, as if the camera tilts down from the sky onto her.
+ * data-rise = how far below its resting place a layer starts, as a share of the screen height.
  */
 export function ParallaxHeader() {
   return (
     <section className="plx" data-plx aria-label="CO at anchor off a Greek island">
-      <div className="plx-layers">
-        <img data-depth=".42" className="plx-l" src={src('L1_sky')} srcSet={set('L1_sky')} sizes="100vw" alt="" decoding="async" />
-        <img data-depth=".3" className="plx-l" src={src('L2_island')} srcSet={set('L2_island')} sizes="100vw" alt="" decoding="async" />
-        <div data-depth=".2" className="plx-l plx-title">
-          <span className="kicker">Benetti Oasis 40M · 2024</span>
-          <h2>Into the blue.</h2>
+      <div className="plx-pin">
+        <div className="plx-layers">
+          <img data-rise="-.08" className="plx-l plx-sky" src={src('L1_sky')} srcSet={set('L1_sky')} sizes="100vw" alt="" decoding="async" />
+          <img data-rise=".88" className="plx-l plx-box" src={src('L2_island')} srcSet={set('L2_island')} sizes="(max-width: 760px) 220vw, 100vw" alt="" decoding="async" />
+          <div data-rise=".06" className="plx-l plx-title">
+            <span className="kicker">Benetti Oasis 40M · 2024</span>
+            <h2>Into the blue.</h2>
+          </div>
+          <div data-rise=".8" className="plx-l plx-sea" aria-hidden="true" />
+          <img data-rise=".8" className="plx-l plx-box plx-front" src={src('L4_front')} srcSet={set('L4_front')} sizes="(max-width: 760px) 220vw, 100vw" alt="CO at anchor off a rocky island under a cloudy blue sky" decoding="async" />
         </div>
-        <img data-depth=".04" className="plx-l" src={src('L4_front')} srcSet={set('L4_front')} sizes="100vw" alt="CO at anchor off a rocky island under a cloudy blue sky" decoding="async" />
+        <div className="plx-fade" aria-hidden="true" />
       </div>
-      <div className="plx-fade" aria-hidden="true" />
     </section>
   )
 }
 
 /**
  * One scroll loop for every parallax element on the page:
- * - [data-plx] headers: each [data-depth] layer sinks by depth × header height as the header passes.
+ * - [data-plx] headers: pinned; each [data-rise] layer rises into place as the pin scrolls through.
  * - [data-px] photo frames: the photo inside drifts against its frame (sets --py).
  * Off for reduced motion. Lenis drives the native scroll, so plain scroll events are enough.
  */
@@ -41,10 +46,12 @@ export function useParallax() {
       document.querySelectorAll('[data-plx]').forEach((el) => {
         const r = el.getBoundingClientRect()
         if (r.bottom < 0 || r.top > vh) return
-        // 0 when the header's top meets the top of the screen, 1 when its bottom does
-        const p = Math.min(1, Math.max(0, -r.top / r.height))
-        el.querySelectorAll('[data-depth]').forEach((l) => {
-          l.style.transform = `translate3d(0, ${(p * +l.dataset.depth * r.height).toFixed(1)}px, 0)`
+        // 0 when the header pins to the top of the screen, 1 when it lets go
+        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)))
+        const e = 1 - Math.pow(1 - Math.min(1, p / 0.86), 2.2) // settle a little before the pin ends
+        el.querySelectorAll('[data-rise]').forEach((l) => {
+          const z = 1 + (+l.dataset.zoom || 0) * (1 - e)
+          l.style.transform = `translate3d(0, ${((1 - e) * +l.dataset.rise * vh).toFixed(1)}px, 0) scale(${z.toFixed(4)})`
         })
         el.style.setProperty("--p", p.toFixed(3))
       })

@@ -340,20 +340,29 @@ section.gs { padding: clamp(64px, 10vh, 110px) 0 0; scroll-margin-top: 140px }
 }
 
 /* ---------- layered parallax header (after the film) ---------- */
-section.plx { position: relative; height: 100svh; min-height: 560px; padding: 0; overflow: hidden; background: #6f9ccc; z-index: 1 }
+section.plx { position: relative; height: 260svh; padding: 0; overflow: clip; background: #1d4f96; z-index: 1 }
+.plx-pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: linear-gradient(to bottom, #1d4f96 0 50%, #14233f 62%) }
 .plx-layers { position: absolute; inset: 0 }
 .plx-l { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; will-change: transform; pointer-events: none }
+/* only the top half of the sky photo is real sky, so it is drawn twice as tall and the rest stays off screen */
+.plx-sky { height: 200%; object-position: 50% 0 }
+.plx-sea { display: none }
 .plx-title { display: grid; place-content: center; justify-items: center; padding-bottom: 14vh; text-align: center; color: var(--foam) }
 .plx-title .kicker { color: rgba(247, 244, 238, .9); text-shadow: 0 1px 14px rgba(5, 14, 24, .35) }
-.plx-title h2 { margin-top: 14px; font: 400 clamp(84px, 15vw, 260px)/.86 var(--serif); letter-spacing: -.03em; text-shadow: 0 2px 40px rgba(5, 14, 24, .25); opacity: calc(1 - var(--p, 0) * 1.1) }
-.plx-fade { position: absolute; inset: auto 0 0; height: 28%; background: linear-gradient(to bottom, rgba(244, 239, 231, 0), var(--paper)); pointer-events: none }
+.plx-title h2 { margin-top: 14px; font: 400 clamp(84px, 15vw, 260px)/.86 var(--serif); letter-spacing: -.03em; text-shadow: 0 2px 40px rgba(5, 14, 24, .25) }
+.plx-fade { position: absolute; inset: auto 0 0; height: 24%; background: linear-gradient(to bottom, rgba(244, 239, 231, 0), var(--paper)); pointer-events: none; opacity: calc(var(--p, 0) * 4 - 3) }
 
 /* photo frames drift against their frame as they pass (set by useParallax) */
 [data-px] { overflow: hidden }
 [data-px] > img { position: relative; top: -9%; height: 118% !important; translate: 0 var(--py, 0px) }
 @media (max-width: 760px) {
-  .plx-l { object-position: 42% 50% }
-  .plx-title { padding-bottom: 54vh }
+  /* phones: the photo is drawn 2.2 screens wide so the whole yacht fits, with her horizon at 60% of the screen */
+  .plx-box { inset: auto; left: -64.4vw; top: calc(60svh - 68.6vw); width: 220vw; max-width: none; height: 123.6vw; object-fit: fill }
+  /* the sea carries on below the photo in its own colour */
+  .plx-sea { display: block; inset: auto 0 auto 0; top: calc(60svh + 40vw); height: 80svh; background: #14213a }
+  .plx-front { -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent); mask-image: linear-gradient(to bottom, #000 86%, transparent) }
+  .plx-pin { background: linear-gradient(to bottom, #1d4f96 0 55%, #14233f 60%) }
+  .plx-title { padding-bottom: 46vh }
   .plx-title h2 { font-size: 92px }
 }
 @media (prefers-reduced-motion: reduce) {
