@@ -401,6 +401,8 @@ section.zp { --z0: .25 }
 .zp-0 .zp-box { width: 100vw; height: 100lvh; border-radius: 0 }
 .zp-box { position: relative; width: 25vw; height: 25vh; overflow: hidden; border-radius: 4px; background: var(--paper-2) }
 .zp-box img { width: 100%; height: 100%; object-fit: cover }
+.zp-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0 }
+.zp-film.on { opacity: 1 }
 .zp-1 .zp-box { top: -30vh; left: 5vw; width: 35vw; height: 30vh }
 .zp-2 .zp-box { top: -10vh; left: -25vw; width: 20vw; height: 45vh }
 .zp-3 .zp-box { left: 27.5vw; width: 25vw; height: 25vh }
